@@ -1,135 +1,409 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" data-theme="cafe">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>تاريخ التربية ونظام التعليم</title>
+  <title>الموسوعة الشاملة: تاريخ التربية ونظام التعليم</title>
   <style>
+    :root {
+      --bg-body: #f5efe6;
+      --bg-card: #fffdf9;
+      --bg-header: linear-gradient(135deg, #4e342e, #795548);
+      --text-main: #2c1e16;
+      --primary: #8d6e63;
+      --primary-dark: #4e342e;
+      --border-color: #e0d4c3;
+      --badge-bg: #efebe9;
+      --opt-bg: #faf6f0;
+      --opt-hover: #efe6d8;
+    }
+    [data-theme="dark"] {
+      --bg-body: #121212;
+      --bg-card: #1e1e1e;
+      --bg-header: linear-gradient(135deg, #1f2937, #0f172a);
+      --text-main: #e5e7eb;
+      --primary: #60a5fa;
+      --primary-dark: #93c5fd;
+      --border-color: #374151;
+      --badge-bg: #262626;
+      --opt-bg: #262626;
+      --opt-hover: #333333;
+    }
+    [data-theme="light"] {
+      --bg-body: #f1f5f9;
+      --bg-card: #ffffff;
+      --bg-header: linear-gradient(135deg, #1e3a8a, #2563eb);
+      --text-main: #1e293b;
+      --primary: #2563eb;
+      --primary-dark: #1e3a8a;
+      --border-color: #cbd5e1;
+      --badge-bg: #eff6ff;
+      --opt-bg: #f8fafc;
+      --opt-hover: #eff6ff;
+    }
     * { box-sizing: border-box; }
-    body { font-family: 'Segoe UI', Tahoma, Arial, sans-serif; background: #f1f5f9; color: #1e293b; line-height: 1.75; margin: 0; padding: 15px; }
-    .container { max-width: 900px; margin: 0 auto; }
-    header { background: linear-gradient(135deg, #0f172a, #1d4ed8); color: #fff; padding: 25px 20px; border-radius: 14px; text-align: center; margin-bottom: 20px; box-shadow: 0 4px 15px rgba(29, 78, 216, 0.25); }
+    body {
+      font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+      background-color: var(--bg-body);
+      color: var(--text-main);
+      line-height: 1.85;
+      margin: 0;
+      padding: 15px;
+      transition: background 0.3s, color 0.3s;
+    }
+    .container { max-width: 950px; margin: 0 auto; }
+    .top-controls {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 10px; background: var(--bg-card); padding: 12px 16px;
+      border-radius: 12px; margin-bottom: 15px; border: 1px solid var(--border-color);
+    }
+    .theme-btns, .util-btns { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .ctrl-btn {
+      padding: 8px 12px; border-radius: 8px; border: 1px solid var(--border-color);
+      background: var(--opt-bg); color: var(--text-main); font-weight: bold;
+      cursor: pointer; font-size: 13px;
+    }
+    .pdf-btn { background: #b91c1c; color: #fff; border: none; }
+    header {
+      background: var(--bg-header); color: #fff; padding: 28px 20px;
+      border-radius: 14px; text-align: center; margin-bottom: 20px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+    }
     header h1 { margin: 0 0 8px 0; font-size: 24px; }
-    header p { margin: 0; opacity: 0.9; font-size: 14px; }
+    header p { margin: 0; opacity: 0.92; font-size: 14.5px; }
+    .progress-wrapper {
+      background: var(--bg-card); padding: 14px 18px; border-radius: 12px;
+      margin-bottom: 18px; border: 1px solid var(--border-color);
+    }
+    .progress-header { display: flex; justify-content: space-between; font-weight: bold; font-size: 14px; margin-bottom: 8px; }
+    .progress-bar-bg { width: 100%; height: 12px; background: var(--border-color); border-radius: 8px; overflow: hidden; }
+    .progress-bar-fill { height: 100%; width: 0%; background: #16a34a; transition: width 0.4s ease; }
     .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
-    .tab-btn { flex: 1; min-width: 130px; padding: 14px 10px; font-size: 15px; font-weight: bold; border: none; border-radius: 10px; cursor: pointer; background: #fff; color: #1e3a8a; box-shadow: 0 2px 6px rgba(0,0,0,0.06); }
-    .tab-btn.active { background: #1d4ed8; color: #fff; }
+    .tab-btn {
+      flex: 1; min-width: 140px; padding: 14px; font-size: 15px; font-weight: bold;
+      border: 1px solid var(--border-color); border-radius: 10px; cursor: pointer;
+      background: var(--bg-card); color: var(--text-main);
+    }
+    .tab-btn.active { background: var(--primary-dark); color: #fff; border-color: var(--primary-dark); }
     .section { display: none; }
     .section.active { display: block; }
-    .card { background: #fff; padding: 20px; border-radius: 12px; margin-bottom: 18px; box-shadow: 0 2px 8px rgba(0,0,0,0.05); border-right: 5px solid #1d4ed8; }
-    .card h2 { color: #1e3a8a; margin-top: 0; border-bottom: 1px solid #e2e8f0; padding-bottom: 8px; font-size: 20px; }
-    .card h3 { color: #0f172a; margin-bottom: 6px; font-size: 17px; }
-    ul { padding-right: 20px; margin-top: 5px; }
-    li { margin-bottom: 6px; }
-    table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 14px; }
-    th, td { border: 1px solid #cbd5e1; padding: 10px; text-align: right; }
-    th { background: #eff6ff; color: #1e3a8a; }
-    .essay-card { background: #fff; padding: 20px; border-radius: 12px; margin-bottom: 16px; border-right: 5px solid #059669; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
-    .essay-q { font-weight: bold; font-size: 17px; color: #065f46; margin-bottom: 10px; }
-    .toggle-ans-btn { background: #10b981; color: #fff; border: none; padding: 8px 16px; border-radius: 6px; cursor: pointer; font-weight: bold; font-size: 14px; }
-    .essay-ans { display: none; margin-top: 12px; padding: 15px; background: #ecfdf5; border-radius: 8px; border: 1px solid #a7f3d0; }
-    .filter-bar { background: #fff; padding: 12px; border-radius: 10px; margin-bottom: 15px; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
-    .filter-btn { padding: 8px 12px; border: 1px solid #cbd5e1; border-radius: 6px; background: #f8fafc; cursor: pointer; font-weight: bold; font-size: 13px; }
-    .filter-btn.active { background: #1e3a8a; color: #fff; border-color: #1e3a8a; }
-    .q-box { background: #fff; padding: 18px; border-radius: 10px; margin-bottom: 14px; box-shadow: 0 2px 5px rgba(0,0,0,0.04); }
-    .q-badge { display: inline-block; font-size: 11px; padding: 2px 8px; border-radius: 4px; background: #e0e7ff; color: #1e3a8a; margin-bottom: 6px; font-weight: bold; }
-    .q-title { font-weight: bold; font-size: 15.5px; margin-bottom: 10px; color: #0f172a; }
-    .option { display: block; padding: 9px 12px; margin: 5px 0; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; cursor: pointer; font-size: 14.5px; }
+    .card {
+      background: var(--bg-card); padding: 24px; border-radius: 14px;
+      margin-bottom: 22px; border: 1px solid var(--border-color);
+      border-right: 6px solid var(--primary);
+    }
+    .card h2 {
+      color: var(--primary-dark); margin-top: 0; border-bottom: 2px solid var(--border-color);
+      padding-bottom: 10px; font-size: 21px;
+    }
+    .card h3 {
+      color: var(--primary-dark); margin-top: 20px; margin-bottom: 8px;
+      font-size: 17.5px; background: var(--badge-bg); padding: 7px 12px; border-radius: 6px;
+    }
+    ul, ol { padding-right: 22px; margin-top: 6px; }
+    li { margin-bottom: 8px; }
+    .highlight-box {
+      background: var(--badge-bg); border-right: 4px solid #d97706;
+      padding: 12px 15px; border-radius: 8px; margin: 12px 0; font-size: 14.5px;
+    }
+    table { width: 100%; border-collapse: collapse; margin: 15px 0; font-size: 14px; }
+    th, td { border: 1px solid var(--border-color); padding: 11px; text-align: right; }
+    th { background: var(--badge-bg); color: var(--primary-dark); }
+    .done-footer {
+      margin-top: 20px; padding-top: 15px; border-top: 1px dashed var(--border-color);
+      display: flex; justify-content: flex-end;
+    }
+    .done-btn {
+      padding: 10px 20px; border-radius: 8px; border: 2px solid #16a34a;
+      background: transparent; color: #16a34a; font-weight: bold;
+      cursor: pointer; font-size: 14px;
+    }
+    .done-btn.completed { background: #16a34a; color: #fff; }
+    .essay-card {
+      background: var(--bg-card); padding: 20px; border-radius: 12px;
+      margin-bottom: 16px; border: 1px solid var(--border-color); border-right: 5px solid #059669;
+    }
+    .essay-q { font-weight: bold; font-size: 17px; color: #059669; margin-bottom: 10px; }
+    .toggle-ans-btn {
+      background: #059669; color: #fff; border: none; padding: 9px 16px;
+      border-radius: 6px; cursor: pointer; font-weight: bold; font-size: 14px;
+    }
+    .essay-ans {
+      display: none; margin-top: 12px; padding: 15px;
+      background: var(--badge-bg); border-radius: 8px; border: 1px solid var(--border-color);
+    }
+    .quiz-stats-bar {
+      background: var(--bg-card); padding: 15px; border-radius: 12px;
+      margin-bottom: 15px; border: 1px solid var(--border-color);
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
+      font-weight: bold;
+    }
+    .filter-group { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 15px; }
+    .filter-btn {
+      padding: 8px 12px; border: 1px solid var(--border-color); border-radius: 8px;
+      background: var(--bg-card); color: var(--text-main); cursor: pointer; font-weight: bold; font-size: 13px;
+    }
+    .filter-btn.active { background: var(--primary-dark); color: #fff; border-color: var(--primary-dark); }
+    .q-box {
+      background: var(--bg-card); padding: 20px; border-radius: 12px;
+      margin-bottom: 15px; border: 1px solid var(--border-color);
+    }
+    .q-meta { display: flex; gap: 8px; margin-bottom: 8px; flex-wrap: wrap; }
+    .q-badge {
+      font-size: 11.5px; padding: 3px 9px; border-radius: 5px;
+      background: var(--badge-bg); color: var(--primary-dark); font-weight: bold;
+    }
+    .q-title { font-weight: bold; font-size: 16px; margin-bottom: 12px; }
+    .option {
+      display: block; padding: 10px 14px; margin: 6px 0;
+      background: var(--opt-bg); border: 1px solid var(--border-color);
+      border-radius: 8px; cursor: pointer; font-size: 15px;
+    }
+    .option:hover { background: var(--opt-hover); }
     .option input { margin-left: 10px; }
-    .correct-ans { background: #dcfce7 !important; border-color: #22c55e !important; color: #14532d; font-weight: bold; }
-    .wrong-ans { background: #fee2e2 !important; border-color: #ef4444 !important; color: #7f1d1d; }
-    .action-btns { display: flex; gap: 10px; margin-top: 15px; }
-    .submit-btn { flex: 2; padding: 15px; background: #16a34a; color: #fff; font-size: 17px; font-weight: bold; border: none; border-radius: 10px; cursor: pointer; }
-    .reset-btn { flex: 1; padding: 15px; background: #64748b; color: #fff; font-size: 15px; font-weight: bold; border: none; border-radius: 10px; cursor: pointer; }
-    #score-box { display: none; margin-top: 20px; padding: 20px; border-radius: 12px; text-align: center; font-size: 20px; font-weight: bold; background: #eff6ff; color: #1e3a8a; border: 2px solid #2563eb; }
+    .correct-ans { background: #dcfce7 !important; border-color: #22c55e !important; color: #14532d !important; font-weight: bold; }
+    .wrong-ans { background: #fee2e2 !important; border-color: #ef4444 !important; color: #7f1d1d !important; }
+    .explanation-box {
+      display: none; margin-top: 10px; padding: 12px 14px; border-radius: 8px;
+      font-size: 14px; background: var(--badge-bg); border-right: 4px solid #2563eb;
+    }
+    .action-btns { display: flex; gap: 10px; margin-top: 20px; }
+    .submit-btn {
+      flex: 2; padding: 16px; background: #16a34a; color: #fff;
+      font-size: 17px; font-weight: bold; border: none; border-radius: 10px; cursor: pointer;
+    }
+    .reset-btn {
+      flex: 1; padding: 16px; background: #64748b; color: #fff;
+      font-size: 15px; font-weight: bold; border: none; border-radius: 10px; cursor: pointer;
+    }
+    #score-box {
+      display: none; margin-top: 20px; padding: 22px; border-radius: 12px;
+      text-align: center; font-size: 20px; font-weight: bold;
+      background: var(--badge-bg); color: var(--primary-dark); border: 2px solid var(--primary);
+    }
+    @media print {
+      .top-controls, .tabs, .done-footer, .filter-group, .action-btns, .toggle-ans-btn { display: none !important; }
+      .section, .essay-ans { display: block !important; }
+      body { background: #fff !important; color: #000 !important; }
+      .card, .essay-card, .q-box { border: 1px solid #ccc !important; page-break-inside: avoid; }
+    }
   </style>
 </head>
 <body>
 <div class="container">
-  <header>
-    <h1>📚 تاريخ التربية ونظام التعليم</h1>
-    <p>ملخص شامل للمنهج والمحاضرات + الأسئلة المقالية + 105 سؤال تفاعلي</p>
-  </header>
-
-  <div class="tabs">
-    <button class="tab-btn active" onclick="showTab('summary', this)">📖 الملخص الشامل</button>
-    <button class="tab-btn" onclick="showTab('essay', this)">✍️ الأسئلة المقالية</button>
-    <button class="tab-btn" onclick="showTab('quiz', this)">📝 بنك الأسئلة (105)</button>
+  <div class="top-controls">
+    <div class="theme-btns">
+      <span>🎨 لون الصفحة:</span>
+      <button class="ctrl-btn" onclick="setTheme('cafe')">☕ كافيه مريح</button>
+      <button class="ctrl-btn" onclick="setTheme('dark')">🌙 ليلي أسود</button>
+      <button class="ctrl-btn" onclick="setTheme('light')">☀️ نهاري</button>
+    </div>
+    <div class="util-btns">
+      <button class="ctrl-btn pdf-btn" onclick="window.print()">📄 تحميل / طباعة PDF</button>
+    </div>
   </div>
 
+  <header>
+    <h1>📚 الموسوعة الشاملة: تاريخ التربية ونظام التعليم</h1>
+    <p>شرح تفصيلي لكل فصول الكتاب والمحاضرات + الأسئلة المقالية + بنك أسئلة متوازن بالتفسير</p>
+  </header>
+
+  <div class="progress-wrapper">
+    <div class="progress-header">
+      <span>📊 نسبة إنجازك في مذاكرة المنهج:</span>
+      <span id="progress-text">0% (0 من 5 أجزاء)</span>
+    </div>
+    <div class="progress-bar-bg">
+      <div class="progress-bar-fill" id="progress-fill"></div>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab-btn active" onclick="showTab('summary', this)">📖 الشرح التفصيلي الشامل</button>
+    <button class="tab-btn" onclick="showTab('essay', this)">✍️ الأسئلة المقالية</button>
+    <button class="tab-btn" onclick="showTab('quiz', this)">📝 بنك الأسئلة المتوازن</button>
+  </div>
+
+  <!-- قسم الشرح التفصيلي -->
   <div id="summary" class="section active">
+    
+    <!-- الفصل الأول -->
     <div class="card">
-      <h2>الفصل الأول: مدخل إلى تاريخ التربية</h2>
+      <h2>الفصل الأول: مدخل إلى تاريخ التربية (المفهوم، الطبيعة، المداخل، والأساليب)</h2>
+      
+      <h3>1. مفهوم تاريخ التربية وعلاقته بالتاريخ العام:</h3>
       <ul>
-        <li><strong>مفهوم تاريخ التربية:</strong> معالجة التربية من منظور تاريخي؛ أي دراسة حركة المجتمع وتطور الفكر التربوي والنظم التعليمية عبر العصور.</li>
-        <li><strong>التاريخ علم أم فن؟</strong> هو <strong>مزيج من العلم والأدب والفن معاً</strong>؛ علم يعتمد على النقد والتحقيق (هرنشو)، وفن وأدب يعتمد على السرد القصصي (ابن خلدون).</li>
-        <li><strong>مداخل دراسة تاريخ التربية (3 عناصر):</strong> دراسة حياة وآراء أعلام التربية، دراسة قضية تربوية وتطورها، أو دراسة فترة زمنية محددة.</li>
-        <li><strong>أساليب الدراسة (11 أسلوباً):</strong> الوصفي (سهل لكن غير عميق)، التحليلي (يفسر الأسباب لكنه معقد)، المقارن، التاريخي، الإحصائي (دقيق رقمياً)، دراسة الحالة/الإكلينيكي (عميق مع طالب واحد لكن يصعب تعميمه)، التجريبي (مكلف)، الأنثروبولوجي (الثقافي)، النفسي، والاجتماعي.</li>
+        <li><strong>تعريف تاريخ التربية:</strong> هو معالجة التربية من منظور تاريخي؛ أي دراسة حركة المجتمع وتطور الفكر التربوي والنظم التعليمية والمدارس والمناهج عبر العصور المختلفة، باعتبار التربية الجانب التربوي من حركة التاريخ العام.</li>
+        <li><strong>الفرق بين التربية والتعليم:</strong> التربية أعم وأشمل من التعليم؛ فالتربية تشمل بناء الإنسان عقلياً ووجدانياً وجسدياً وأخلاقياً، أما التعليم فهو جزء معرفي وعقلي من التربية.</li>
+        <li><strong>طبيعة العملية التربوية:</strong> التربية عملية إنسانية يختص بها البشر فقط (سلوك الحيوان في تدريب صغاره غريزة آلية فطرية)، وهي عملية مستمرة تتأثر بالمجتمع وتؤثر فيه، وقد تنتج أفراداً صالحين أو غير صالحين حسب توجيهها.</li>
       </ul>
+
+      <h3>2. آراء العلماء حول طبيعة التاريخ (علم أم فن أم أدب؟):</h3>
+      <ul>
+        <li><strong>المفكر البريطاني (كولنجوود):</strong> عرّف التاريخ بأنه "تصوير جديد لأحداث الماضي"، أي إعادة بناء الفكر الإنساني الماضي في عقل المؤرخ.</li>
+        <li><strong>العلامة (ابن خلدون):</strong> عرّفه بأنه "خبر عن الاجتماع الإنساني الذي هو عمران العالم"، وركز على الجانب الأدبي والسردي والتحليل الاجتماعي.</li>
+        <li><strong>المؤرخ (هرنشو):</strong> رأى أن التاريخ <strong>علم</strong> يعتمد على النقد والتحقيق، وشبّهه بعلم <strong>الجيولوجيا</strong> لأنه يعتمد على الآثار والبقايا غير المكتملة للماضي.</li>
+        <li><strong>الفيلسوف (كارل بوبر):</strong> رفض فكرة إمكانية التنبؤ بالمستقبل التاريخي بقوانين حتمية ثابتة مثل الكيمياء والفيزياء؛ لأن الإرادة الإنسانية حرة ومتغيرة.</li>
+        <li><strong>الخلاصة (الرأي الراجح):</strong> التاريخ <strong>مزيج من العلم والأدب والفن معاً</strong>؛ فهو علم في منهج البحث والتحقيق ونقد الروايات، وأدب وفن في أسلوب العرض والصياغة القصصية.</li>
+      </ul>
+
+      <h3>3. مداخل دراسة تاريخ التربية (3 مداخل رئيسية):</h3>
+      <ol>
+        <li><strong>مدخل دراسة الأعلام:</strong> دراسة حياة وآراء وإسهامات كبار المربين والفلاسفة (مثل: كونفوشيوس، سقراط، أفلاطون، أرسطو، الغزالي، ابن خلدون).</li>
+        <li><strong>مدخل دراسة القضايا التربوية:</strong> تتبع قضية أو مشكلة تعليمية معينة (مثل: تعليم المرأة، أو العقاب البدني، أو رعاية ذوي الاحتياجات) وتطورها من القديم إلى الحديث.</li>
+        <li><strong>مدخل الفترة الزمنية (العصور):</strong> دراسة النظم التربوية في عصر محدد (مثل: التربية في العصور البدائية، اليونانية، الوسطى، الإسلامية، الحديثة).</li>
+      </ol>
+
+      <h3>4. أساليب دراسة تاريخ التربية (11 أسلوباً):</h3>
+      <table>
+        <tr><th>الأسلوب</th><th>جوهره ومميزاته</th><th>أبرز عيوبه</th></tr>
+        <tr><td><strong>1. الوصفي</strong></td><td>يرصد الظاهرة التربوية كما هي؛ سهل الاستخدام وواضح.</td><td>سطحي وغير عميق ولا يفسر الأسباب الخفية.</td></tr>
+        <tr><td><strong>2. التحليلي</strong></td><td>يحلل العوامل والأسباب وراء الظواهر التربوية.</td><td>معقد ويحتاج إلى مهارة بحثية عالية.</td></tr>
+        <tr><td><strong>3. المقارن</strong></td><td>يقارن بين نظامين تربويين لمعرفة أوجه الشبه والاختلاف.</td><td>قد يغفل الفروق الثقافية الدقيقة بين المجتمعات.</td></tr>
+        <tr><td><strong>4. التاريخي</strong></td><td>يتتبع الجذور التاريخية للظاهرة عبر الزمن باستخدام الوثائق.</td><td>صعوبة العثور على وثائق تاريخية سليمة وموثوقة.</td></tr>
+        <tr><td><strong>5. الإحصائي</strong></td><td>يستخدم الأرقام والنسب والجداول؛ يتميز بالدقة الموضوعية.</td><td>قد يهمل الجوانب الإنسانية والوجدانية غير القابلة للقياس.</td></tr>
+        <tr><td><strong>6. دراسة الحالة</strong></td><td>يدرس حالة فردية أو مدرسة واحدة بعمق شديد (إكلينيكي).</td><td>يصعب تعميم نتائجه على باقي الحالات.</td></tr>
+        <tr><td><strong>7. التجريبي</strong></td><td>يخضع المتغيرات للتجربة العلمية للتحقق من الفرضيات.</td><td>صعب التطبيق على البشر وله تكاليف مادية وزمنية عالية.</td></tr>
+        <tr><td><strong>8. الأنثروبولوجي</strong></td><td>يدرس ثقافة المجتمع وعاداته وتقاليده لفهم تربيته.</td><td>يستغرق وقتاً طويلاً في المعايشة والملاحظة.</td></tr>
+        <tr><td><strong>9. النفسي</strong></td><td>يركز على دوافع المتعلم ونموه العقلي والانفعالي.</td><td>يركز على الفرد وقد يغفل المؤثرات الاجتماعية الكبرى.</td></tr>
+        <tr><td><strong>10. الاجتماعي</strong></td><td>يدرس علاقة المدرسة بالمجتمع والطبقات الاجتماعية.</td><td>قد يقلل من دور الفروق الفردية والقدرات الذاتية.</td></tr>
+        <tr><td><strong>11. التكاملي</strong></td><td>يجمع بين أكثر من أسلوب لتلافي عيوب كل أسلوب منفرداً.</td><td>يحتاج لفريق بحثي متكامل ووقت وجهد كبير.</td></tr>
+      </table>
+
+      <div class="done-footer">
+        <button class="done-btn" data-sec="sec1" onclick="toggleDone(this)">⬜ تمت مذاكرة الفصل الأول</button>
+      </div>
     </div>
 
+    <!-- الفصل الثالث -->
     <div class="card">
-      <h2>الفصل الثالث: التربية عبر العصور (البدائية والصينية)</h2>
+      <h2>الفصل الثالث: التربية عبر العصور (البدائية، الصينية، اليونانية، والوسطى)</h2>
+
       <h3>أولاً: التربية في المجتمعات البدائية:</h3>
       <ul>
-        <li><strong>النشأة:</strong> بدأت بوجود الإنسان وتختص بالجانب البشري فقط (سلوك الحيوان غريزة آلية).</li>
-        <li><strong>السمات (4):</strong> البساطة والعفوية، نقل التقاليد بالتقليد والمحاكاة، <strong>التوزيع</strong> (يقوم بها الأبوان والقبيلة لعدم وجود مدارس)، والتدرج المرحلي.</li>
+        <li><strong>النشأة:</strong> بدأت مع بدء الحياة الإنسانية وخلق آدم عليه السلام.</li>
+        <li><strong>السمات الأربع:</strong> (1) البساطة والعفوية، (2) نقل التقاليد بالتقليد والمحاكاة، (3) <strong>التوزيع</strong> (يقوم بها الأبوان والقبيلة لعدم وجود مدارس أو معلمين متفرغين)، (4) التدرج المرحلي حسب السن.</li>
         <li><strong>الأهداف:</strong> تحقيق الأمن والبقاء، دمج الفرد بمجتمعه، الاعتماد على الاتصال المباشر، والتركيز على الجانب الروحي والخلقي.</li>
-        <li><strong>الأنماط:</strong> <em>عملية</em> (عالم المحسوسات: تدريب بدني ومنزلي ومهني) و<em>نظرية</em> (عالم الغيبيات: طقوس دينية وفنون).</li>
-        <li><strong>نقطة هامة:</strong> ظهرت <strong>الكتابة قبل القراءة</strong>، وأول مجتمع اخترع الكتابة هم <strong>السومريون في العراق</strong> (الكتابة المسمارية)، ثم المصريون القدماء.</li>
+        <li><strong>الأنماط:</strong> <em>تربية عملية</em> (عالم المحسوسات: تدريب بدني، صيد وقتال للذكور على يد الرجال، وأعمال منزلية للإناث على يد النساء) و<em>تربية نظرية</em> (عالم الغيبيات: طقوس دينية وسحر وفنون ورقصات قبلية).</li>
+        <li><strong>نظرتهم للعقاب:</strong> تجنب الرجل البدائي الإفراط في ضرب الطفل أو تفزيعه؛ لاعتقاده أن ذلك يجعل روح الطفل قلقة في جسده وميالة للانفصال عنه.</li>
+        <li><strong>نقاط هامة جداً:</strong> ظهرت <strong>الكتابة قبل القراءة</strong>، وأول مجتمع اخترع الكتابة هم <strong>السومريون في العراق</strong> (الكتابة المسمارية)، ثم المصريون القدماء. وظهر التعليم المنظم لأول مرة بظهور طبقة ذات وظيفة <strong>كهنوتية دينية</strong>.</li>
       </ul>
 
       <h3>ثانياً: التربية الصينية القديمة:</h3>
       <ul>
-        <li><strong>السمات:</strong> تربية محافظة جامدة تهدف للحفاظ على التقاليد، التعليم <strong>أهلي بأجر</strong> (لا يوجد نظام تعليمي حكومي)، تعتمد على التلقين الآلي وتمرين الذاكرة والعقاب البدني، ولا نصيب للبنات فيها.</li>
-        <li><strong>كونفوشيوس:</strong> يرى أن الإنسان خير بطبعه، وحدد <strong>العلاقات الخمس</strong> (الحاكم والمحكوم، الأب وابنه، الزوج وزوجته، الأخ وأخيه، الصديق وصديقه).</li>
-        <li><strong>نظام الامتحانات:</strong> 3 درجات تعقد كل 3 سنوات لاختيار موظفي الدولة (الأولى 18-24 ساعة بنسبة 4%، الثانية 3 أيام بنسبة 1%، الثالثة 13 يوماً في بكين).</li>
+        <li><strong>السمات:</strong> تربية محافظة جامدة تهدف للحفاظ على التقاليد، التعليم فيها <strong>أهلي لقاء أجر</strong> (لا يوجد نظام تعليمي حكومي)، تعتمد على التلقين الآلي وتمرين الذاكرة والعقاب البدني، ولا نصيب للبنات فيها.</li>
+        <li><strong>الفيلسوف كونفوشيوس:</strong> قدّس الصينيون تعاليمه؛ يرى أن الإنسان <strong>خير بطبعه</strong> ويميل للفضيلة، وحدد <strong>العلاقات الخمس</strong> للسلوك المرغوب: (الحاكم والمحكوم، الأب وابنه، الزوج وزوجته، الأخ وأخيه، الصديق وصديقه).</li>
+        <li><strong>نظام الامتحانات العامة:</strong> كانت الوسيلة الوحيدة لاختيار موظفي الدولة، وتنقسم لـ 3 درجات تُعقد مرة كل <strong>3 سنوات</strong> دون اشتراط سن معين:
+          <ol>
+            <li><strong>الدرجة الأولى:</strong> في عاصمة الإقليم لمدة 18-24 ساعة (نسبة النجاح 4%).</li>
+            <li><strong>الدرجة الثانية:</strong> في عاصمة المديرية لمدة 3 أيام (نسبة النجاح 1% فقط).</li>
+            <li><strong>الدرجة الثالثة:</strong> في العاصمة بكين لمدة 13 يوماً (الناجحون يعينون في مناصب الدولة).</li>
+          </ol>
+        </li>
+        <li><strong>التحديث:</strong> بدأت التغييرات الحديثة في التعليم الصيني منذ عام <strong>1895م</strong>.</li>
       </ul>
-    </div>
 
-    <div class="card">
-      <h2>مقارنة: التربية اليونانية (إسبارطة vs أثينا)</h2>
+      <h3>ثالثاً: التربية اليونانية (مقارنة إسبارطة vs أثينا):</h3>
+      <div class="highlight-box">ساهمت العوامل الجغرافية (الجو اللطيف وكثرة الخلجان والموانئ) في رقي الحضارة اليونانية، وامتدت المرحلة "الهومرية" حتى عام 776 ق.م.</div>
       <table>
         <tr><th>وجه المقارنة</th><th>التربية في إسبارطة</th><th>التربية في أثينا</th></tr>
-        <tr><td><strong>الهدف الأساسي</strong></td><td>إعداد مقاتلين وجنود شجعان (تربية عسكرية صارمة)</td><td>إعداد مواطن متكامل عقلياً وجسدياً وأخلاقياً (متوازنة)</td></tr>
-        <tr><td><strong>الجهة المسؤولة</strong></td><td>الدولة بشكل كامل منذ سن السابعة في ثكنات عسكرية</td><td>الأسرة بشكل رئيسي مع إشراف الدولة (يرافق الطفل خادم: بيداجوج)</td></tr>
-        <tr><td><strong>تعليم البنات</strong></td><td>اهتمت بتدريبهن بدنياً وعسكرياً لينجبن أطفالاً أقوياء</td><td>معدوم؛ اقتصر على الأعمال المنزلية في البيت</td></tr>
+        <tr><td><strong>الهدف الأساسي</strong></td><td>إعداد المواطن المحارب الشجاع (تربية عسكرية صارمة)</td><td>إعداد مواطن متكامل عقلياً وجسدياً وأخلاقياً (متوازنة)</td></tr>
+        <tr><td><strong>الجهة المسؤولة</strong></td><td>الدولة بالكامل؛ يُعرض المولود على شيوخ الدولة، ويلتحق بالمعسكر في سن <strong>السابعة</strong>، وبفرقة <strong>الأفيبي</strong> في سن 18</td><td>الأسرة بشكل رئيسي مع إشراف الدولة؛ يرافق التلميذ خادم يُدعى <strong>بيداجوج</strong> لمراقبة سلوكه</td></tr>
+        <tr><td><strong>تعليم البنات</strong></td><td>اهتمت بتدريبهن بدنياً وعسكرياً لينجبن جنوداً أقوياء، ونالت المرأة حرية واحتراماً</td><td>معدوم مدرسياً؛ اقتصر على الأعمال المنزلية في البيت</td></tr>
+        <tr><td><strong>النتيجة والنهاية</strong></td><td>فشلت لاحقاً بسبب تقييد الحريات الفكرية والاعتماد الكلي على أوامر الدولة</td><td>أنتجت أعظم الفلاسفة والعلماء والمفكرين في التاريخ</td></tr>
       </table>
-      <p><strong>رواد الفكر في أثينا:</strong> السفسطائيون (الحقيقة نسبية)، <strong>سقراط</strong> (اعرف نفسك - طريقة الحوار وتوليد الأفكار)، <strong>أفلاطون</strong> (كتاب الجمهورية - قسم المجتمع لـ 3 طبقات وساوى بين تعليم البنين والبنات)، <strong>أرسطو</strong> (معلم الإسكندر - ركز على الواقعية وترابط الأفكار).</p>
+      <ul>
+        <li><strong>رواد الفكر في أثينا:</strong>
+          <ul>
+            <li><strong>السفسطائيون:</strong> معلمون متجولون اعتقدوا أن الحقيقة نسبية والإنسان مقياس كل شيء.</li>
+            <li><strong>سقراط:</strong> شعاره "اعرف نفسك"، اشتهر بطريقة <strong>المناقشة والحوار وتوليد الأفكار</strong>، واتهمه أهل أثينا بالكفر وإفساد عقول الشباب.</li>
+            <li><strong>أفلاطون:</strong> صاحب كتاب <strong>"الجمهورية"</strong>، قسم المجتمع لـ 3 طبقات (الحكام الفلاسفة، الجند، الصناع) مع السماح بانتقال المتفوقين، وساوى بين تربية البنين والبنات لتساوي قدراتهما العقلية.</li>
+            <li><strong>أرسطو:</strong> مربي الإسكندر الأكبر، ركز على الواقعية وترابط الأفكار وأهمية الحالة الصحية والنفسية للأم أثناء الحمل.</li>
+          </ul>
+        </li>
+      </ul>
+
+      <h3>رابعاً: التربية في العصور الوسطى بأوروبا:</h3>
+      <ul>
+        <li>سيطرت الكنيسة على التعليم وظهرت مدارس <strong>الأديرة والكاتدرائيات</strong>، واقتصر التعليم على أبناء التجار والحرفيين والأرستقراطيين.</li>
+        <li>أحيا الملك <strong>شارلمان</strong> "حركة إحياء العلوم"، واعترفت <strong>الحركة الكلامية المدرسية</strong> بإمكانية التوفيق بين الدين والعلم.</li>
+        <li>لاحقاً، أدت <strong>الثورة الصناعية</strong> إلى ظهور المدارس ذات الدوام غير الكامل (نصف الوقت) لتعليم الأطفال العاملين بالمصانع.</li>
+      </ul>
+
+      <div class="done-footer">
+        <button class="done-btn" data-sec="sec3" onclick="toggleDone(this)">⬜ تمت مذاكرة الفصل الثالث</button>
+      </div>
     </div>
 
+    <!-- الفصل الرابع -->
     <div class="card">
-      <h2>الفصل الرابع: التربية الإسلامية</h2>
+      <h2>الفصل الرابع: التربية الإسلامية (المفهوم، المصادر، الخصائص، والأساليب)</h2>
+
+      <h3>1. مفهوم التربية الإسلامية ومصادرها:</h3>
       <ul>
-        <li><strong>التعريف الشامل:</strong> نظام تربوي شامل يهتم بإعداد الإنسان الصالح إعداداً متكاملاً دينياً ودنيوياً في ضوء مصادر الشريعة.</li>
-        <li><strong>مصادرها (3):</strong> 1. القرآن الكريم، 2. السنة النبوية، 3. منهج السلف الصالح (الصحابة).</li>
-        <li><strong>خصائصها (6):</strong> ربانية المصدر والمنهج، الثبات (في الأصول مع المرونة في الفروع)، الشمول والتوازن، الإيجابية (العمل)، الواقعية، والتدرج والاستمرار.</li>
-        <li><strong>أساليبها (10):</strong> القدوة الحسنة، القصة الهادفة، الوعظ والإرشاد (بالسر والتلميح)، الترغيب والترهيب (الضرب لا يكون قبل سن 10 سنوات ولا يزيد عن 3 ضربات مع تجنب الوجه)، ضرب الأمثال، التربية بالأحداث، الحوار والمناقشة، الإقناع العقلي، والمنافسة (الغبطة).</li>
+        <li><strong>التعريف الشامل:</strong> نظام تربوي شامل يهتم بإعداد الإنسان الصالح إعداداً متكاملاً دينياً ودنيوياً (عقلياً وروحياً وجسدياً وأخلاقياً) في ضوء مصادر الشريعة الإسلامية.</li>
+        <li><strong>مصادر اشتقاق الأهداف التربوية:</strong> تنفرد التربية الإسلامية عن الفلسفات الأرضية بأنها تشتق أهدافها من <strong>الوحي الإلهي</strong> إلى جانب مراعاة طبيعة الفرد والمجتمع.</li>
+        <li><strong>المصادر الثلاثة للتربية الإسلامية:</strong> (1) <strong>القرآن الكريم</strong> (المصدر الأول)، (2) <strong>السنة النبوية المطهرة</strong> (المبينة والمفسرة للقرآن)، (3) <strong>منهج السلف الصالح</strong> (الصحابة والتابعين).</li>
       </ul>
+
+      <h3>2. خصائص التربية الإسلامية الست:</h3>
+      <ol>
+        <li><strong>الربانية (ربانية المصدر والمنهج):</strong> استمداد القيم والأهداف من الله تعالى، ولا تعني إلغاء العقل البشري بل تحرره وتدعوه للبحث العلمي والتدبر.</li>
+        <li><strong>الثبات والمرونة:</strong> الثبات التام في الأصول والعقائد والكليات، مع المرونة في الوسائل والأساليب والفروع لمواكبة كل عصر.</li>
+        <li><strong>الشمول والتوازن:</strong> تشمل جميع جوانب الإنسان (الروح، العقل، الجسد) وتوازن بين متطلبات الدنيا والآخرة، وترفض الرهبنة والانقطاع عن عمارة الأرض.</li>
+        <li><strong>الإيجابية:</strong> تحويل الإيمان والمشاعر القلبية إلى سلوك عملي مثمر وإصلاح واقعي في المجتمع.</li>
+        <li><strong>الواقعية:</strong> التعامل مع الإنسان حسب فطرته وطاقته البشرية دون تكليف بما لا يطاق.</li>
+        <li><strong>التدرج والاستمرار:</strong> مراعاة مراحل النمو العقلي والزمني (كما نزل التشريع الإسلامي متدرجاً في <strong>23 سنة</strong>)، واستمرار التعلم من المهد إلى اللحد.</li>
+      </ol>
+
+      <h3>3. أساليب التربية الإسلامية وضوابطها (10 أساليب):</h3>
+      <ul>
+        <li><strong>1. القدوة الحسنة:</strong> أعظم الأساليب تأثيراً؛ ومن شروطها موافقة القول العمل، والبعد عن التصنع والمثالية الزائفة.</li>
+        <li><strong>2. القصة الهادفة:</strong> استخدام القصص القرآني والنبوي لغرس القيم (مثل قصة أصحاب الكهف ويوسف عليه السلام).</li>
+        <li><strong>3. الوعظ والإرشاد:</strong> يعتمد على النصح بالسر واللطف، ومن هدي النبي ﷺ <strong>التلميح وعدم التصريح</strong> بأسماء المخطئين ستراً لهم ("ما بال أقوام...").</li>
+        <li><strong>4. الترغيب والترهيب:</strong> الترغيب (التشجيع والثواب) مقدم دائماً على الترهيب، ومن وسائل العقاب الراقي الحرمان المؤقت من اللطف والتشجيع.</li>
+        <li><strong>5. ضوابط العقاب البدني (الضرب):</strong> لا يُلجأ إليه إلا آخر الحلول وبشروط صارمة: (أ) إظهار أداة العقاب أولاً للزجر، (ب) ألا يقل سن الطفل عن <strong>10 سنوات</strong>، (ج) ألا يزيد عن <strong>3 ضربات</strong>، (د) تجنب الوجه والرأس، (هـ) ألا يضرب المربي وهو غاضب (وصية عمر بن عبد العزيز)، (و) رفع اليد فوراً إذا ذكر الطفل اسم الله تعالى.</li>
+        <li><strong>6. ضرب الأمثال:</strong> تقريب المعاني المعنوية بالمحسوسات (مثل تشبيه المؤمن الذي يقرأ القرآن بالأترجة).</li>
+        <li><strong>7. التربية بالأحداث:</strong> استثمار المواقف الحياتية والغزوات لتوجيه النفوس (مثل نزول آيات غزوة حنين لعلاج الغرور بالكثرة).</li>
+        <li><strong>8. الحوار والمناقشة:</strong> يرسخ المعلومات وينمي التفكير ويدحض الحجج الباطلة بالمنطق.</li>
+        <li><strong>9. الإقناع العقلي:</strong> مخاطبة العقل والضمير (مثل حوار النبي ﷺ مع الشاب الذي استأذنه في الزنا).</li>
+        <li><strong>10. المنافسة (الغبطة):</strong> تشجيع التنافس في الخير، والمحمود منها هو <strong>الغبطة</strong> (تمني مثل ما عند الغير من خير دون تمني زواله عنه)، ويجوز <strong>التشهير</strong> فقط عند الضرورة القصوى لمن يصر على أذى الناس.</li>
+      </ul>
+
+      <div class="done-footer">
+        <button class="done-btn" data-sec="sec4" onclick="toggleDone(this)">⬜ تمت مذاكرة الفصل الرابع</button>
+      </div>
     </div>
 
+    <!-- المحاضرات الإضافية -->
     <div class="card">
-      <h2>محاضرات إضافية هامة (ذوو الاحتياجات والتربية الحديثة)</h2>
-      <h3>1. مراحل تطور تربية ذوي الاحتياجات الخاصة:</h3>
+      <h2>المحاضرات الإضافية: تربية ذوي الاحتياجات الخاصة والتربية الحديثة والمعاصرة</h2>
+
+      <h3>أولاً: مراحل تطور تربية ذوي الاحتياجات الخاصة (5 مراحل):</h3>
+      <ol>
+        <li><strong>مرحلة الإهمال والعزل (قبل القرن 18):</strong> سادت نظرة سلبية تعتبر الإعاقة لعنة أو غضباً إلهياً، فتعرضوا للقتل أو العزل التام في المنازل.</li>
+        <li><strong>مرحلة الرعاية والإيواء (القرن 18 وبداية 19):</strong> إنشاء ملاجئ ودور إيواء لتقديم الطعام والمأوى؛ ورائدها <strong>فالنتين هوي</strong> مؤسس أول مدرسة للمكفوفين في باريس.</li>
+        <li><strong>مرحلة التعليم والمدارس الخاصة (نهاية القرن 19):</strong> إنشاء مدارس مستقلة لكل فئة؛ ورائدها <strong>لويس برايل</strong> الذي اخترع طريقة القراءة للمكفوفين.</li>
+        <li><strong>مرحلة التوسع والخدمات النظامية (القرن 20):</strong> الاعتراف الرسمي من الدول بحقهم في التعليم، وظهور مقاييس الذكاء على يد <strong>ألفريد بينيه</strong>.</li>
+        <li><strong>مرحلة الدمج والتوجه الحديث (أواخر القرن 20 وحتى الآن):</strong> الانتقال من العزل إلى <strong>الدمج الأكاديمي والاجتماعي</strong> في المدارس العادية، وتحقيق تكافؤ الفرص واستخدام التكنولوجيا المساندة.</li>
+      </ol>
+
+      <h3>ثانياً: التربية الحديثة والتربية المعاصرة:</h3>
       <ul>
-        <li><strong>الإهمال والعزل (قبل القرن 18):</strong> نظرة سلبية وقتل أو إخفاء في المنازل.</li>
-        <li><strong>الرعاية والإيواء (القرن 18 وبداية 19):</strong> إنشاء ملاجئ ودور إيواء (رائدها <em>فالنتين هوي</em> مؤسس أول مدرسة للمكفوفين بباريس).</li>
-        <li><strong>المدارس الخاصة (نهاية القرن 19):</strong> مدارس مستقلة لكل فئة (رائدها <em>لويس برايل</em>).</li>
-        <li><strong>التوسع والخدمات النظامية (القرن 20):</strong> الاعتراف الرسمي بالحق في التعليم وظهور اختبارات الذكاء (<em>ألفريد بينيه</em>).</li>
-        <li><strong>الدمج والتوجه الحديث (أواخر القرن 20 للآن):</strong> تكافؤ الفرص، الدمج الأكاديمي والاجتماعي، والتكنولوجيا المساندة.</li>
+        <li><strong>التربية الحديثة (القرن 19):</strong> ظهرت كرد فعل للأساليب الصارمة كالضرب والحفظ والتلقين، وجعلت <strong>المتعلم (الطالب) محور العملية التعليمية</strong>، وربطت الجانب النظري بالتطبيق العملي وراعت الفروق الفردية. (من روادها: <em>جان جاك روسو</em> و<em>هربرت سبنسر</em>).</li>
+        <li><strong>التربية المعاصرة (مطلع القرن 20 وحتى الآن):</strong> تركز على <strong>الدمج التكنولوجي والتعليم الرقمي</strong>، التعلم الذاتي المستدام مدى الحياة، وتنمية مهارات التفكير العليا (التفكير النقدي، حل المشكلات، والإبداع). (من روادها العرب: <em>رفاعة الطهطاوي</em> و<em>طه حسين</em>).</li>
       </ul>
-      <h3>2. التربية الحديثة والمعاصرة:</h3>
-      <ul>
-        <li><strong>التربية الحديثة (القرن 19):</strong> ظهرت كرد فعل للقسوة والتلقين، وجعلت <strong>المتعلم محور العملية التعليمية</strong> وربطت النظرية بالتطبيق.</li>
-        <li><strong>التربية المعاصرة (القرن 20 وحتى الآن):</strong> تركز على التعليم الرقمي، التعلم الذاتي المستدام، ومهارات التفكير النقدي وحل المشكلات.</li>
-      </ul>
+
+      <div class="done-footer">
+        <button class="done-btn" data-sec="sec5" onclick="toggleDone(this)">⬜ تمت مذاكرة المحاضرات الإضافية</button>
+      </div>
     </div>
   </div>
 
   <!-- قسم الأسئلة المقالية -->
   <div id="essay" class="section">
     <div class="essay-card">
-      <div class="essay-q">⭐ السؤال المقالي الهام: ما هي أوجه الاستفادة من دراستك لمادة تاريخ التربية ونظام التعليم؟</div>
+      <div class="essay-q">⭐ السؤال المقالي الهام (سؤال المحاضرة): ما هي أوجه الاستفادة من دراستك لمادة تاريخ التربية ونظام التعليم؟</div>
       <button class="toggle-ans-btn" onclick="toggleEssay(this)">إظهار الإجابة النموذجية</button>
       <div class="essay-ans">
         <p><strong>تتمثل أوجه الاستفادة من دراسة مادة تاريخ التربية في النقاط التالية:</strong></p>
@@ -168,7 +442,6 @@
       <div class="essay-ans">
         <ol>
           <li>الاكتفاء بإظهار أداة العقاب أولاً للزجر دون الضرب الفعلي.</li>
-          <li>الاقتصار على شد الأذن إن كان مجدياً.</li>
           <li>ألا يقل سن الطفل المضروب عن <strong>عشر سنوات</strong>.</li>
           <li>ألا يزيد عدد الضربات عن <strong>ثلاث ضربات</strong>، والعدل بين الأبناء/الطلاب.</li>
           <li>تجنب الضرب على الوجه والرأس والمناطق الحساسة.</li>
@@ -177,21 +450,26 @@
       </div>
     </div>
   </div>
-
-  <!-- قسم بنك الأسئلة -->
+  <!-- قسم بنك الأسئلة المتوازن -->
   <div id="quiz" class="section">
-    <div class="filter-bar">
-      <span>تصفية الأسئلة:</span>
-      <button class="filter-btn active" onclick="filterQ('all', this)">الكل (105)</button>
-      <button class="filter-btn" onclick="filterQ('mcq', this)">اختر (75)</button>
-      <button class="filter-btn" onclick="filterQ('tf', this)">صح وخطأ (30)</button>
+    <div class="quiz-stats-bar">
+      <span>📊 متابعة الحل المباشر:</span>
+      <span id="live-counter">تم حل: 0 من 100 سؤال</span>
+    </div>
+
+    <div class="filter-group">
+      <button class="filter-btn active" onclick="filterQ('all', this)">الكل (100)</button>
+      <button class="filter-btn" onclick="filterQ('ch1', this)">الفصل الأول (25)</button>
+      <button class="filter-btn" onclick="filterQ('ch3', this)">الفصل الثالث (25)</button>
+      <button class="filter-btn" onclick="filterQ('ch4', this)">الفصل الرابع (25)</button>
+      <button class="filter-btn" onclick="filterQ('lec', this)">المحاضرات (25)</button>
     </div>
 
     <div id="questions-container"></div>
 
     <div class="action-btns">
-      <button type="button" class="submit-btn" onclick="gradeAll()">✅ تصحيح الاختبار وعرض النتيجة</button>
-      <button type="button" class="reset-btn" onclick="resetQuiz()">🔄 إعادة</button>
+      <button type="button" class="submit-btn" onclick="gradeAll()">✅ عرض النتيجة النهائية</button>
+      <button type="button" class="reset-btn" onclick="resetQuiz()">🔄 إعادة الاختبار</button>
     </div>
     <div id="score-box"></div>
   </div>
@@ -199,136 +477,40 @@
 
 <script>
 const quizData = [
-  { type: 'mcq', q: '1. يُعرّف تاريخ التربية بأنه الجانب التربوي من حركة التاريخ ويُعد جزءاً من:', a: ['العلوم الطبيعية', 'التاريخ العام وموضوع التربية', 'الفلسفة اليونانية فقط'], c: 1 },
-  { type: 'mcq', q: '2. يرى المفكر البريطاني "كولنجوود" أن التاريخ هو:', a: ['تجربة معملية', 'تصوير جديد لأحداث الماضي', 'توقيت زمني فقط'], c: 1 },
-  { type: 'mcq', q: '3. الفيلسوف الذي عرّف التاريخ بأنه "خبر عن الاجتماع الإنساني الذي هو عمران العالم" هو:', a: ['ابن خلدون', 'السخاوي', 'هرنشو'], c: 0 },
-  { type: 'mcq', q: '4. يرى "هرنشو" أن أقرب العلوم الطبيعية إلى علم التاريخ هو علم:', a: ['الكيمياء', 'الجيولوجيا', 'الفلك'], c: 1 },
-  { type: 'mcq', q: '5. الرأي الراجح حول طبيعة التاريخ أنه:', a: ['علم بحت فقط', 'فن وأدب فقط', 'مزيج من العلم والأدب والفن معاً'], c: 2 },
-  { type: 'mcq', q: '6. أي من مداخل دراسة تاريخ التربية يركز على تطور مشكلة تعليمية من القديم للحديث؟', a: ['مدخل دراسة الأعلام', 'مدخل دراسة القضايا التربوية', 'مدخل الفترة الزمنية'], c: 1 },
-  { type: 'mcq', q: '7. من أهم مميزات "الأسلوب الوصفي" في دراسة تاريخ التربية:', a: ['التعمق الشديد في الأسباب', 'سهولة الاستخدام ووضوحه', 'الاعتماد على الإحصاء'], c: 1 },
-  { type: 'mcq', q: '8. الأسلوب الذي يعتمد على دراسة حالة محددة بعمق ويصعب تعميم نتائجه هو:', a: ['أسلوب دراسة الحالة (الإكلينيكي)', 'الأسلوب المقارن', 'الأسلوب التجريبي'], c: 0 },
-  { type: 'mcq', q: '9. الأسلوب الذي يدرس ثقافات المجتمعات المختلفة لفهم ممارساتها التربوية هو:', a: ['الأسلوب الإحصائي', 'الأسلوب الأنثروبولوجي', 'الأسلوب النفسي'], c: 1 },
-  { type: 'mcq', q: '10. يُعاب على "الأسلوب التجريبي" في دراسة الظواهر التربوية أنه:', a: ['غير دقيق', 'صعب وله تكاليف عالية', 'لا يختبر الفرضيات'], c: 1 },
-  { type: 'mcq', q: '11. بدأت العملية التربوية في حياة البشرية:', a: ['بعد اختراع الكتابة', 'مع بدء الحياة الإنسانية وخلق آدم', 'في العصر اليوناني'], c: 1 },
-  { type: 'mcq', q: '12. سلوك الحيوانات في تدريب صغارها يُعد:', a: ['تربية منظمة', 'غريزة آلية فطرية', 'تعليماً مهنياً'], c: 1 },
-  { type: 'mcq', q: '13. الهدف الأساسي الأول للتربية في المجتمعات البدائية كان:', a: ['الرفاهية الفكرية', 'الأمن والبقاء وحماية النفس', 'تعلم اللغات الأجنبية'], c: 1 },
-  { type: 'mcq', q: '14. من سمات التربية البدائية "التوزيع"، ويعني:', a: ['قيام المجتمع ككل (الأسرة والقبيلة) بالتربية لعدم وجود مدارس', 'توزيع الكتب على الأطفال', 'تقسيم الطلاب لفصول'], c: 0 },
-  { type: 'mcq', q: '15. تنتمي التربية الجسدية والمهنية في المجتمع البدائي إلى نمط:', a: ['التربية النظرية', 'التربية العملية (عالم المحسوسات)', 'التربية الكهنوتية'], c: 1 },
-  { type: 'mcq', q: '16. اعتقد الرجل البدائي أن الإفراط في ضرب الطفل أو تفزيعه يؤدي إلى:', a: ['زيادة ذكائه', 'جعل روحه قلقة في جسده وميالة للانفصال عنه', 'طاعته العمياء'], c: 1 },
-  { type: 'mcq', q: '17. في المجتمعات البدائية، كان الأطفال الذكور يتعلمون الصيد والقتال على يد:', a: ['الرجال الكبار', 'النساء', 'الكهنة'], c: 0 },
-  { type: 'mcq', q: '18. أول مجتمع بشري اخترع الكتابة في التاريخ هو المجتمع:', a: ['المصري القديم', 'السومري في العراق', 'الصيني'], c: 1 },
-  { type: 'mcq', q: '19. أيهما ظهر أولاً في تاريخ الحضارة الإنسانية؟', a: ['الكتابة ثم القراءة', 'القراءة ثم الكتابة', 'الطباعة'], c: 0 },
-  { type: 'mcq', q: '20. ظهر التعليم المنظم لأول مرة بظهور طبقة ذات وظيفة:', a: ['تجارية', 'كهنوتية دينية', 'عسكرية'], c: 1 },
-  { type: 'mcq', q: '21. في العصور الوسطى بأوروبا، اقتصر التعليم على:', a: ['جميع طبقات الشعب', 'أبناء التجار والحرفيين والأرستقراطيين', 'الفقراء فقط'], c: 1 },
-  { type: 'mcq', q: '22. ظهرت المدارس ذات الدوام غير الكامل (نصف الوقت) نتيجة لـ:', a: ['الثورة الصناعية', 'الحروب الصليبية', 'الحضارة الصينية'], c: 0 },
-  { type: 'mcq', q: '23. اتسم التعليم في الصين القديمة بأنه:', a: ['حكومي مجاني', 'أهلي لقاء أجر ويعتمد التلقين الآلي', 'مختلط للبنين والبنات'], c: 1 },
-  { type: 'mcq', q: '24. الفيلسوف الصيني الذي قدّس الصينيون تعاليمه التربوية هو:', a: ['كونفوشيوس', 'سقراط', 'بوذا'], c: 0 },
-  { type: 'mcq', q: '25. يرى كونفوشيوس أن طبيعة الإنسان:', a: ['شريرة بالفطرة', 'خيرة بطبعها وتميل للفضيلة', 'محايدة تماماً'], c: 1 },
-  { type: 'mcq', q: '26. عدد "العلاقات الخمس" التي حددها كونفوشيوس للسلوك المرغوب:', a: ['3 علاقات', '5 علاقات', '7 علاقات'], c: 1 },
-  { type: 'mcq', q: '27. كان المعيار الأساسي لاختيار موظفي الدولة في الصين القديمة هو:', a: ['النسب والغنى', 'الامتحانات العامة', 'القوة البدنية'], c: 1 },
-  { type: 'mcq', q: '28. تُعقد امتحانات الدرجة الأولى في الصين القديمة مرة كل:', a: ['سنة', 'ثلاث سنوات', 'عشر سنوات'], c: 1 },
-  { type: 'mcq', q: '29. نسبة النجاح في امتحانات الدرجة الثانية بالصين القديمة لا تتجاوز:', a: ['1%', '10%', '25%'], c: 0 },
-  { type: 'mcq', q: '30. تُعقد امتحانات الدرجة الثالثة بالصين في العاصمة بكين وتستمر لمدة:', a: ['3 أيام', '13 يوماً', '24 ساعة'], c: 1 },
-  { type: 'mcq', q: '31. بدأت التغييرات الحديثة في نظام التعليم الصيني القديم منذ عام:', a: ['1895م', '617 ق.م', '1950م'], c: 0 },
-  { type: 'mcq', q: '32. من أهم العوامل الجغرافية التي ساعدت على رقي المجتمع اليوناني:', a: ['الصحراء الواسعة', 'الجو اللطيف وكثرة الخلجان والموانئ', 'العزلة عن العالم'], c: 1 },
-  { type: 'mcq', q: '33. تمتد المرحلة "الهومرية" في التربية اليونانية حتى عام:', a: ['776 ق.م', '322 ق.م', '100 م'], c: 0 },
-  { type: 'mcq', q: '34. هدفت التربية في "إسبارطة" بشكل أساسي إلى إعداد:', a: ['الفيلسوف المفكر', 'المواطن المحارب الشجاع', 'التاجر الماهر'], c: 1 },
-  { type: 'mcq', q: '35. في إسبارطة، كان الطفل المولود حديثاً يُعرض لاختبار صلاحيته للحياة على:', a: ['شيوخ الدولة', 'الكهنة في المعبد', 'والدته فقط'], c: 0 },
-  { type: 'mcq', q: '51. الهدف العام للتربية الإسلامية هو:', a: ['تحقيق العبودية لله تعالى وعمارة الأرض', 'جمع المال فقط', 'التفوق العسكري فقط'], c: 0 },
-  { type: 'mcq', q: '52. تنفرد التربية الإسلامية عن الفلسفات الأرضية بمصدر ثالث لاشتقاق الأهداف وهو:', a: ['الفرد', 'المجتمع', 'الوحي الإلهي'], c: 2 },
-  { type: 'mcq', q: '53. من خصائص التربية الإسلامية "الإيجابية"، وتعني:', a: ['تحويل الإيمان والمشاعر إلى سلوك وعمل واقعي', 'الزهد والانقطاع عن الدنيا', 'التفكير النظري فقط'], c: 0 },
-  { type: 'mcq', q: '54. استغرق نزول التشريعات الإسلامية لتربية الأمة فترة:', a: ['10 سنوات', '23 سنة (خاصية التدرج)', '40 سنة'], c: 1 },
-  { type: 'mcq', q: '55. من عوامل قوة التأثير بالقدوة "موافقة القول العمل" والبعد عن:', a: ['التصنع والمثالية الزائفة', 'الإخلاص', 'الوضوح'], c: 0 },
-  { type: 'mcq', q: '56. من أمثلة "ضرب الأمثال" في السنة النبوية تشبيه المؤمن الذي يقرأ القرآن بـ:', a: ['الأترجة', 'التمرة', 'الريحانة'], c: 0 },
-  { type: 'mcq', q: '57. نزلت آيات غزوة حنين لتعليم الصحابة بأسلوب:', a: ['التربية بالأحداث', 'ضرب الأمثال', 'المنافسة'], c: 0 },
-  { type: 'mcq', q: '58. استخدم النبي ﷺ أسلوب "الإقناع العقلي" مع الشاب الذي استأذنه في:', a: ['الزنا', 'شرب الخمر', 'ترك الصلاة'], c: 0 },
-  { type: 'mcq', q: '59. يجوز اللجوء إلى أسلوب "التشهير" في الإسلام:', a: ['في كل خطأ صغير', 'عند الضرورة القصوى لمن يصر على أذى الناس', 'للسخرية من الطلاب'], c: 1 },
-  { type: 'mcq', q: '60. وفقاً للسنة النبوية، أقصى عدد للضربات في التأديب هو:', a: ['3 ضربات', '10 ضربات', '20 ضربة'], c: 0 },
-  { type: 'mcq', q: '61. في العقاب البدني، يجب على المربي أن يرفع يده عن الصغير إذا:', a: ['بكى بشدة', 'ذكر اسم الله تعالى أو استغاث به', 'هرب من الفصل'], c: 1 },
-  { type: 'mcq', q: '62. القاعدة التربوية الذهبية في التأديب التي أوصى بها عمر بن عبد العزيز هي:', a: ['لا تؤدب وأنت غضبان', 'اضرب بقوة ليتعلم', 'عاقب أمام الجميع'], c: 0 },
-  { type: 'mcq', q: '63. الحسد المحمود الذي حث عليه الإسلام في أسلوب المنافسة هو:', a: ['الغبطة (تمني مثل ما عند الغير دون زواله)', 'الحقد', 'الشماتة'], c: 0 },
-  { type: 'mcq', q: '64. في مرحلة "الإهمال والعزل" لذوي الاحتياجات الخاصة (قبل القرن 18) كان يُنظر للإعاقة على أنها:', a: ['موهبة', 'غضب من الله أو لعنة', 'حالة طبية عادية'], c: 1 },
-  { type: 'mcq', q: '65. رائد مرحلة الرعاية والإيواء ومؤسس أول مدرسة للمكفوفين في باريس هو:', a: ['فالنتين هوي', 'لويس برايل', 'ألفريد بينيه'], c: 0 },
-  { type: 'mcq', q: '66. اخترع "لويس برايل" طريقته لتعليم المكفوفين في مرحلة:', a: ['الإهمال والعزل', 'التعليم والمدارس الخاصة (نهاية القرن 19)', 'الدمج الشامل'], c: 1 },
-  { type: 'mcq', q: '67. أول من اخترع مقياس الذكاء للأطفال في القرن العشرين هو:', a: ['ألفريد بينيه', 'فالنتين هوي', 'جان جاك روسو'], c: 0 },
-  { type: 'mcq', q: '68. الانتقال من العزل في مدارس خاصة إلى الدمج الأكاديمي والاجتماعي يميز مرحلة:', a: ['الرعاية والإيواء', 'الدمج والتوجه الحديث (أواخر القرن 20 للآن)', 'المدارس الخاصة'], c: 1 },
-  { type: 'mcq', q: '69. ظهرت "التربية الحديثة" في القرن التاسع عشر كرد فعل لـ:', a: ['الأساليب الصارمة كالضرب والحفظ والتلقين', 'التعليم الرقمي', 'الدمج الشامل'], c: 0 },
-  { type: 'mcq', q: '70. جعلت "التربية الحديثة" محور العملية التربوية هو:', a: ['المعلم', 'المتعلم (الطالب)', 'المنهج الدراسي'], c: 1 },
-  { type: 'mcq', q: '71. من رواد التربية في العصور الحديثة (القرن 20) كما ورد في المحاضرات:', a: ['جان جاك روسو وهربرت سبنسر', 'ابن سينا والغزالي', 'سقراط وأفلاطون'], c: 0 },
-  { type: 'mcq', q: '72. من رواد التربية العرب في العصر المعاصر:', a: ['رفاعة الطهطاوي وطه حسين', 'ابن خلدون', 'أبو حامد الغزالي'], c: 0 },
-  { type: 'mcq', q: '73. بدأت "التربية المعاصرة" في:', a: ['مطلع القرن العشرين وحتى الآن', 'القرن السابع عشر', 'العصور الوسطى'], c: 0 },
-  { type: 'mcq', q: '74. من أبرز سمات "التربية المعاصرة":', a: ['الدمج التكنولوجي والتعليم الرقمي والتعلم الذاتي', 'إلغاء دور المعلم تماماً', 'الاعتماد على التلقين'], c: 0 },
-  { type: 'mcq', q: '75. تركز التربية المعاصرة على تنمية المهارات العليا مثل:', a: ['التفكير النقدي وحل المشكلات والإبداع', 'الحفظ الآلي دون فهم', 'النسخ اليدوي'], c: 0 },
-  { type: 'tf', q: '76. (صح أم خطأ) دراسة تاريخ التربية تختص بالماضي فقط ولا علاقة لها بالحاضر أو المستقبل.', a: ['صح', 'خطأ'], c: 1 },
-  { type: 'tf', q: '77. (صح أم خطأ) التربية عملية إنسانية يختص بها البشر فقط، أما تدريب الحيوانات لصغارها فهو غريزة آلية.', a: ['صح', 'خطأ'], c: 0 },
-  { type: 'tf', q: '78. (صح أم خطأ) التربية أعم وأشمل من التعليم، فالتعليم جزء عقلي ومعرفي من التربية.', a: ['صح', 'خطأ'], c: 0 },
-  { type: 'tf', q: '79. (صح أم خطأ) يرى كارل بوبر أنه يمكن التنبؤ بمستقبل التاريخ الإنساني بقوانين ثابتة مثل الكيمياء.', a: ['صح', 'خطأ'], c: 1 },
-  { type: 'tf', q: '80. (صح أم خطأ) يتميز الأسلوب التحليلي في تاريخ التربية بسهولة الاستخدام وعدم التعقيد.', a: ['صح', 'خطأ'], c: 1 },
-  { type: 'tf', q: '81. (صح أم خطأ) اتسمت التربية في المجتمعات البدائية بالتعقيد ووجود مدارس حكومية منظمة.', a: ['صح', 'خطأ'], c: 1 },
-  { type: 'tf', q: '82. (صح أم خطأ) ظهرت القراءة في تاريخ البشرية قبل ظهور الكتابة.', a: ['صح', 'خطأ'], c: 1 },
-  { type: 'tf', q: '83. (صح أم خطأ) كان للبنات نصيب كبير ومساوٍ للبنين في التعليم بالحضارة الصينية القديمة.', a: ['صح', 'خطأ'], c: 1 },
-  { type: 'tf', q: '84. (صح أم خطأ) كانت الامتحانات في الصين القديمة هي الوسيلة الوحيدة لاختيار موظفي الدولة.', a: ['صح', 'خطأ'], c: 0 },
-  { type: 'tf', q: '85. (صح أم خطأ) اشترطت امتحانات الدرجة الثالثة في الصين سناً معينة لا يجوز التقدم بعدها.', a: ['صح', 'خطأ'], c: 1 },
-  { type: 'tf', q: '86. (صح أم خطأ) كان الطفل الإسبارطي الضعيف أو ذو العاهة يُترك على قمة الجبل ليموت أو يأخذه العبيد.', a: ['صح', 'خطأ'], c: 0 },
-  { type: 'tf', q: '87. (صح أم خطأ) تميزت التربية في إسبارطة بالحرية الفكرية وتشجيع الإبداع الأدبي والفلسفي.', a: ['صح', 'خطأ'], c: 1 },
-  { type: 'tf', q: '88. (صح أم خطأ) نالت المرأة الإسبارطية قدراً كبيراً من الحرية والاحترام مقارنة بالمرأة الأثينية.', a: ['صح', 'خطأ'], c: 0 },
-  { type: 'tf', q: '89. (صح أم خطأ) في أثينا، كانت الدولة هي المسؤولة عن تربية الطفل منذ ولادته في ثكنات عسكرية.', a: ['صح', 'خطأ'], c: 1 },
-  { type: 'tf', q: '90. (صح أم خطأ) وضع أفلاطون حواجز صارمة تمنع انتقال الطفل المتفوق من طبقة دنيا إلى طبقة عليا.', a: ['صح', 'خطأ'], c: 1 },
-  { type: 'tf', q: '91. (صح أم خطأ) أكد أرسطو على أهمية الحالة الصحية والنفسية للأم أثناء فترة الحمل في تكوين الطفل.', a: ['صح', 'خطأ'], c: 0 },
-  { type: 'tf', q: '92. (صح أم خطأ) اتهم أهل أثينا الفيلسوف سقراط بالكفر وإفساد عقول الشباب.', a: ['صح', 'خطأ'], c: 0 },
-  { type: 'tf', q: '93. (صح أم خطأ) اعترفت الحركة الكلامية المدرسية في العصور الوسطى بإمكانية التوفيق بين الدين والعلم.', a: ['صح', 'خطأ'], c: 0 },
-  { type: 'tf', q: '94. (صح أم خطأ) تعني خاصية "الربانية" في التربية الإسلامية إلغاء دور العقل البشري والبحث العلمي.', a: ['صح', 'خطأ'], c: 1 },
-  { type: 'tf', q: '95. (صح أم خطأ) يرفض الإسلام الرهبنة والانقطاع للعبادة على حساب عمارة الأرض والحياة.', a: ['صح', 'خطأ'], c: 0 },
-  { type: 'tf', q: '96. (صح أم خطأ) أسلوب الترغيب في التربية الإسلامية أفضل وأكثر تقديماً من أسلوب الترهيب.', a: ['صح', 'خطأ'], c: 0 },
-  { type: 'tf', q: '97. (صح أم خطأ) يجوز للمعلم ضرب التلميذ في سن السابعة إذا قصر في واجباته المدرسية.', a: ['صح', 'خطأ'], c: 1 },
-  { type: 'tf', q: '98. (صح أم خطأ) من هدي النبي ﷺ في النصح والتوجيه التلميح وعدم التصريح بأسماء المخطئين ستراً لهم.', a: ['صح', 'خطأ'], c: 0 },
-  { type: 'tf', q: '99. (صح أم خطأ) استخدم النبي ﷺ أسلوب الحرمان من التشجيع واللطف كوسيلة عقاب تربوية راقية.', a: ['صح', 'خطأ'], c: 0 },
-  { type: 'tf', q: '100. (صح أم خطأ) في مرحلة الرعاية والإيواء، تم دمج ذوي الاحتياجات الخاصة في المدارس العادية.', a: ['صح', 'خطأ'], c: 1 },
-  { type: 'tf', q: '101. (صح أم خطأ) في مرحلة التوسع والخدمات النظامية (القرن 20) اعترفت الدول رسمياً بحق ذوي الاحتياجات في التعليم.', a: ['صح', 'خطأ'], c: 0 },
-  { type: 'tf', q: '102. (صح أم خطأ) التربية الحديثة تربط بين الجانب النظري والتطبيق العملي وتراعي الفروق الفردية.', a: ['صح', 'خطأ'], c: 0 },
-  { type: 'tf', q: '103. (صح أم خطأ) تهمل التربية المعاصرة دور التكنولوجيا والمنصات الرقمية في التعليم.', a: ['صح', 'خطأ'], c: 1 },
-  { type: 'tf', q: '104. (صح أم خطأ) التربية عملية تنتج أفراداً صالحين فقط ولا تنتج أفراداً غير صالحين أبداً.', a: ['صح', 'خطأ'], c: 1 },
-  { type: 'tf', q: '105. (صح أم خطأ) من أهم فوائد أسلوب الحوار في التدريس أنه يرسخ المعلومات ويدحض الحجج الباطلة.', a: ['صح', 'خطأ'], c: 0 }
-];
+  // ================= الفصل الأول (25 سؤال) =================
+  { ch: 'ch1', chName: 'الفصل الأول', type: 'اختر', q: '1. يُعرّف تاريخ التربية بأنه الجانب التربوي من حركة التاريخ ويُعد جزءاً من:', a: ['العلوم الطبيعية البحتة', 'التاريخ العام وموضوع التربية', 'الفلسفة اليونانية فقط'], c: 1, exp: 'تاريخ التربية هو معالجة التربية من منظور تاريخي كجزء أصيل من التاريخ العام.' },
+  { ch: 'ch1', chName: 'الفصل الأول', type: 'اختر', q: '2. يرى المفكر البريطاني "كولنجوود" أن التاريخ هو:', a: ['تجربة معملية', 'تصوير جديد لأحداث الماضي', 'توقيت زمني فقط'], c: 1, exp: 'كولنجوود عرّف التاريخ بأنه تصوير وإعادة بناء لأفكار وأحداث الماضي في عقل المؤرخ.' },
+  { ch: 'ch1', chName: 'الفصل الأول', type: 'اختر', q: '3. الفيلسوف الذي عرّف التاريخ بأنه "خبر عن الاجتماع الإنساني الذي هو عمران العالم" هو:', a: ['ابن خلدون', 'السخاوي', 'هرنشو'], c: 0, exp: 'هذا التعريف الشهير لعبد الرحمن بن خلدون في مقدمته.' },
+  { ch: 'ch1', chName: 'الفصل الأول', type: 'اختر', q: '4. يرى "هرنشو" أن أقرب العلوم الطبيعية إلى علم التاريخ هو علم:', a: ['الكيمياء', 'الجيولوجيا', 'الفلك'], c: 1, exp: 'شبّه هرنشو التاريخ بالجيولوجيا لاعتماد كليهما على الآثار والبقايا غير المكتملة.' },
+  { ch: 'ch1', chName: 'الفصل الأول', type: 'اختر', q: '5. الرأي الراجح حول طبيعة التاريخ أنه:', a: ['علم بحت فقط', 'فن وأدب فقط', 'مزيج من العلم والأدب والفن معاً'], c: 2, exp: 'التاريخ علم في منهج التحقيق والنقد، وأدب وفن في أسلوب السرد والعرض.' },
+  { ch: 'ch1', chName: 'الفصل الأول', type: 'اختر', q: '6. أي من مداخل دراسة تاريخ التربية يركز على تطور مشكلة تعليمية من القديم للحديث؟', a: ['مدخل دراسة الأعلام', 'مدخل دراسة القضايا التربوية', 'مدخل الفترة الزمنية'], c: 1, exp: 'مدخل القضايا يتتبع قضية محددة (مثل تعليم المرأة) عبر العصور.' },
+  { ch: 'ch1', chName: 'الفصل الأول', type: 'اختر', q: '7. من أهم مميزات "الأسلوب الوصفي" في دراسة تاريخ التربية:', a: ['التعمق الشديد في الأسباب', 'سهولة الاستخدام ووضوحه', 'الاعتماد على الإحصاء'], c: 1, exp: 'الأسلوب الوصفي سهل وواضح لكنه سطحي ولا يفسر الأسباب.' },
+  { ch: 'ch1', chName: 'الفصل الأول', type: 'اختر', q: '8. الأسلوب الذي يعتمد على دراسة حالة محددة بعمق ويصعب تعميم نتائجه هو:', a: ['أسلوب دراسة الحالة (الإكلينيكي)', 'الأسلوب المقارن', 'الأسلوب التجريبي'], c: 0, exp: 'دراسة الحالة تتعمق في فرد أو مدرسة واحدة لذا يصعب تعميمها.' },
+  { ch: 'ch1', chName: 'الفصل الأول', type: 'اختر', q: '9. الأسلوب الذي يدرس ثقافات المجتمعات وعاداتها لفهم ممارساتها التربوية هو:', a: ['الأسلوب الإحصائي', 'الأسلوب الأنثروبولوجي', 'الأسلوب النفسي'], c: 1, exp: 'الأنثروبولوجي هو الأسلوب الثقافي الذي يدرس عادات وتقاليد الشعوب.' },
+  { ch: 'ch1', chName: 'الفصل الأول', type: 'اختر', q: '10. يُعاب على "الأسلوب التجريبي" في دراسة الظواهر التربوية أنه:', a: ['غير دقيق', 'صعب التطبيق على البشر وله تكاليف عالية', 'لا يختبر الفرضيات'], c: 1, exp: 'التجريب في العلوم الإنسانية صعب ومكلف مادياً وزمنياً.' },
+  { ch: 'ch1', chName: 'الفصل الأول', type: 'اختر', q: '11. الأسلوب الذي يجمع بين أكثر من أسلوب لتلافي عيوب كل أسلوب منفرداً هو:', a: ['الأسلوب التكاملي', 'الأسلوب الوصفي', 'الأسلوب التاريخي'], c: 0, exp: 'الأسلوب التكاملي يدمج عدة أساليب للحصول على صورة شاملة.' },
+  { ch: 'ch1', chName: 'الفصل الأول', type: 'اختر', q: '12. بدأت العملية التربوية في حياة البشرية:', a: ['بعد اختراع الكتابة', 'مع بدء الحياة الإنسانية وخلق آدم', 'في العصر اليوناني'], c: 1, exp: 'التربية قديمة قدم الإنسان نفسه منذ خلق آدم عليه السلام.' },
+  { ch: 'ch1', chName: 'الفصل الأول', type: 'اختر', q: '13. سلوك الحيوانات في تدريب صغارها يُعد:', a: ['تربية منظمة', 'غريزة آلية فطرية', 'تعليماً مهنياً'], c: 1, exp: 'التربية عملية إنسانية يختص بها البشر فقط، أما الحيوان فسلوكه غريزي.' },
+  { ch: 'ch1', chName: 'الفصل الأول', type: 'اختر', q: '14. الفيلسوف الذي رفض إمكانية التنبؤ بالمستقبل التاريخي بقوانين ثابتة مثل الكيمياء هو:', a: ['كارل بوبر', 'ابن خلدون', 'هرنشو'], c: 0, exp: 'كارل بوبر أكد أن الإرادة الإنسانية حرة ولا تخضع لحتمية القوانين الطبيعية.' },
+  { ch: 'ch1', chName: 'الفصل الأول', type: 'اختر', q: '15. الأسلوب الذي يستخدم الأرقام والنسب والجداول ويتميز بالدقة الموضوعية هو:', a: ['الأسلوب الإحصائي', 'الأسلوب النفسي', 'الأسلوب الاجتماعي'], c: 0, exp: 'الأسلوب الإحصائي يعتمد على لغة الأرقام والبيانات الكمية.' },
+  { ch: 'ch1', chName: 'الفصل الأول', type: 'اختر', q: '16. دراسة حياة وآراء سقراط وأفلاطون والغزالي تندرج تحت مدخل:', a: ['دراسة الأعلام', 'دراسة القضايا', 'الفترة الزمنية'], c: 0, exp: 'مدخل الأعلام يركز على سير وآراء كبار المفكرين والمربين.' },
+  { ch: 'ch1', chName: 'الفصل الأول', type: 'اختر', q: '17. من أبرز عيوب "الأسلوب التحليلي" في تاريخ التربية أنه:', a: ['سطحي جداً', 'معقد ويحتاج لمهارة بحثية عالية', 'لا يفسر الأسباب'], c: 1, exp: 'التحليلي عميق ويفسر الأسباب لكنه معقد ويحتاج لخبرة.' },
+  { ch: 'ch1', chName: 'الفصل الأول', type: 'اختر', q: '18. الأسلوب الذي يركز على دوافع المتعلم ونموه العقلي والانفعالي هو:', a: ['الأسلوب النفسي', 'الأسلوب الجغرافي', 'الأسلوب الإحصائي'], c: 0, exp: 'الأسلوب النفسي يهتم بالجانب السيكولوجي للمتعلم.' },
+  { ch: 'ch1', chName: 'الفصل الأول', type: 'صح وخطأ', q: '19. (صح أم خطأ) دراسة تاريخ التربية تختص بالماضي فقط ولا علاقة لها بالحاضر أو المستقبل.', a: ['صح', 'خطأ'], c: 1, exp: 'خطأ؛ ندرس الماضي لفهم جذور مشكلات الحاضر والتخطيط للمستقبل.' },
+  { ch: 'ch1', chName: 'الفصل الأول', type: 'صح وخطأ', q: '20. (صح أم خطأ) التربية أعم وأشمل من التعليم، فالتعليم جزء عقلي ومعرفي من التربية.', a: ['صح', 'خطأ'], c: 0, exp: 'صح؛ التربية تبني الشخصية كلها، والتعليم يركز على المعرفة والعقل.' },
+  { ch: 'ch1', chName: 'الفصل الأول', type: 'صح وخطأ', q: '21. (صح أم خطأ) يتميز الأسلوب التحليلي في تاريخ التربية بسهولة الاستخدام وعدم التعقيد.', a: ['صح', 'خطأ'], c: 1, exp: 'خطأ؛ هذه ميزة الأسلوب الوصفي، أما التحليلي فمعقد.' },
+  { ch: 'ch1', chName: 'الفصل الأول', type: 'صح وخطأ', q: '22. (صح أم خطأ) التربية عملية تنتج أفراداً صالحين فقط ولا تنتج أفراداً غير صالحين أبداً.', a: ['صح', 'خطأ'], c: 1, exp: 'خطأ؛ التربية سلاح ذو حدين قد تنتج صالحين أو غير صالحين حسب توجيهها.' },
+  { ch: 'ch1', chName: 'الفصل الأول', type: 'صح وخطأ', q: '23. (صح أم خطأ) يعتمد الأسلوب التاريخي على الوثائق والآثار لتتبع جذور الظاهرة عبر الزمن.', a: ['صح', 'خطأ'], c: 0, exp: 'صح؛ الوثائق التاريخية هي العمود الفقري للأسلوب التاريخي.' },
+  { ch: 'ch1', chName: 'الفصل الأول', type: 'صح وخطأ', q: '24. (صح أم خطأ) يرى كارل بوبر أنه يمكن التنبؤ بمستقبل التاريخ الإنساني بقوانين ثابتة.', a: ['صح', 'خطأ'], c: 1, exp: 'خطأ؛ رفض كارل بوبر الحتمية التاريخية والتنبؤ المسبق.' },
+  { ch: 'ch1', chName: 'الفصل الأول', type: 'صح وخطأ', q: '25. (صح أم خطأ) من فوائد دراسة تاريخ التربية التخلص من الأفكار التربوية القديمة غير الملائمة لعصرنا.', a: ['صح', 'خطأ'], c: 0, exp: 'صح؛ هذا من أهم أهداف وأوجه الاستفادة من دراسة المادة.' },
 
-function renderQuestions() {
-  const container = document.getElementById('questions-container');
-  container.innerHTML = '';
-  quizData.forEach((item, idx) => {
-    let optionsHtml = '';
-    item.a.forEach((optText, optIdx) => {
-      optionsHtml += `<label class="option"><input type="radio" name="q${idx}" value="${optIdx}"> ${optText}</label>`;
-    });
-    container.innerHTML += `<div class="q-box" data-type="${item.type}" data-correct="${item.c}"><span class="q-badge">${item.type === 'mcq' ? 'اختيار من متعدد' : 'صح أم خطأ'}</span><div class="q-title">${item.q}</div>${optionsHtml}</div>`;
-  });
-}
+  // ================= الفصل الثالث (25 سؤال) =================
+  { ch: 'ch3', chName: 'الفصل الثالث', type: 'اختر', q: '26. الهدف الأساسي الأول للتربية في المجتمعات البدائية كان:', a: ['الرفاهية الفكرية', 'الأمن والبقاء وحماية النفس', 'تعلم اللغات'], c: 1, exp: 'الإنسان البدائي ركز أولاً على البقاء وتوفير الغذاء والحماية.' },
+  { ch: 'ch3', chName: 'الفصل الثالث', type: 'اختر', q: '27. من سمات التربية البدائية "التوزيع"، ويعني:', a: ['قيام الأسرة والقبيلة بالتربية لعدم وجود مدارس', 'توزيع الكتب', 'تقسيم الفصول'], c: 0, exp: 'لم تكن هناك مدارس أو معلمون، فتوزعت مسؤولية التربية على المجتمع كله.' },
+  { ch: 'ch3', chName: 'الفصل الثالث', type: 'اختر', q: '28. تنتمي التربية الجسدية والمهنية في المجتمع البدائي إلى نمط:', a: ['التربية النظرية', 'التربية العملية (عالم المحسوسات)', 'التربية الكهنوتية'], c: 1, exp: 'التدريب على الصيد والمهن ينتمي لعالم المحسوسات (التربية العملية).' },
+  { ch: 'ch3', chName: 'الفصل الثالث', type: 'اختر', q: '29. اعتقد الرجل البدائي أن الإفراط في ضرب الطفل أو تفزيعه يؤدي إلى:', a: ['زيادة ذكائه', 'جعل روحه قلقة في جسده وميالة للانفصال عنه', 'طاعته'], c: 1, exp: 'لذلك تجنب الرجل البدائي القسوة والضرب المبرح خوفاً على روح الطفل.' },
+  { ch: 'ch3', chName: 'الفصل الثالث', type: 'اختر', q: '30. أول مجتمع بشري اخترع الكتابة في التاريخ هو المجتمع:', a: ['المصري القديم', 'السومري في العراق', 'الصيني'], c: 1, exp: 'السومريون في العراق هم أول من اخترع الكتابة (المسمارية) ثم المصريون.' },
+  { ch: 'ch3', chName: 'الفصل الثالث', type: 'اختر', q: '31. أيهما ظهر أولاً في تاريخ الحضارة الإنسانية؟', a: ['الكتابة ثم القراءة', 'القراءة ثم الكتابة', 'الطباعة'], c: 0, exp: 'اخترع الإنسان الرموز والكتابة أولاً ثم تعلم قراءتها.' },
+  { ch: 'ch3', chName: 'الفصل الثالث', type: 'اختر', q: '32. ظهر التعليم المنظم لأول مرة بظهور طبقة ذات وظيفة:', a: ['تجارية', 'كهنوتية دينية', 'عسكرية'], c: 1, exp: 'الكهنة هم أول طبقة تفرغت لحفظ التراث وتعليمه بشكل منظم.' },
+  { ch: 'ch3', chName: 'الفصل الثالث', type: 'اختر', q: '33. اتسم التعليم في الصين القديمة بأنه:', a: ['حكومي مجاني', 'أهلي لقاء أجر ويعتمد التلقين الآلي', 'مختلط للبنين والبنات'], c: 1, exp: 'لم يكن في الصين تعليم حكومي، وكان التعليم أهلياً بأجر ويعتمد الحفظ.' },
 
-function showTab(tabId, btn) {
-  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
-  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-  document.getElementById(tabId).classList.add('active');
-  btn.classList.add('active');
-}
-
-function toggleEssay(btn) {
-  const ans = btn.nextElementSibling;
-  if (ans.style.display === 'block') { ans.style.display = 'none'; btn.innerText = 'إظهار الإجابة النموذجية'; }
-  else { ans.style.display = 'block'; btn.innerText = 'إخفاء الإجابة'; }
-}
-
-function filterQ(type, btn) {
-  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-  btn.classList.add('active');
-  document.querySelectorAll('.q-box').forEach(box => {
-    box.style.display = (type === 'all' || box.getAttribute('data-type') === type) ? 'block' : 'none';
-  });
-}
-
-function gradeAll() {
-  const boxes = document.querySelectorAll('.q-box');
-  let score = 0;
-  boxes.forEach(box => {
-    const correct = box.getAttribute('data-correct');
-    const labels = box.querySelectorAll('label');
-    const checked = box.querySelector('input:checked');
-    labels.forEach(lbl => {
